@@ -1144,13 +1144,14 @@ button {
 
 .contact__inner {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 	align-items: start;
 	gap: var(--space-24);
 }
 
 .contact__description {
-	margin-block: var(--space-5) var(--space-8);
+	max-width: 38ch;
+	margin-block: var(--space-8) var(--space-10);
 	color: var(--color-text-muted);
 }
 
@@ -1184,7 +1185,8 @@ button {
 .contact__form {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-5);
+	gap: var(--space-6);
+	margin-top: var(--space-24);
 }
 
 .form-group {
@@ -1433,7 +1435,12 @@ button {
 	}
 
 	.contact__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: var(--space-12);
+	}
+
+	.contact__form {
+		margin-top: var(--space-16);
 	}
 }
 
@@ -1505,7 +1512,11 @@ button {
 
 	.contact__inner {
 		grid-template-columns: 1fr;
-		gap: var(--space-16);
+		gap: var(--space-12);
+	}
+
+	.contact__form {
+		margin-top: 0;
 	}
 
 	.footer__inner {
@@ -1530,7 +1541,7 @@ button {
 	}
 
 	.project-card__media::after {
-		background: linear-gradient(0deg, var(--color-project-panel) 40%, transparent 85%);
+		background: linear-gradient(0deg, var(--color-project-panel) 58%, transparent 90%);
 	}
 
 	.project-card__content {

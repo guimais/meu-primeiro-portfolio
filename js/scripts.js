@@ -5,11 +5,10 @@ document.documentElement.classList.add('js-enabled');
 const NAVIGATION_SCROLL_OFFSET = 40;
 const BACK_TO_TOP_SCROLL_OFFSET = 400;
 const RIPPLE_DURATION_MS = 550;
-const FORM_SENDING_DURATION_MS = 1800;
 const SUCCESS_MESSAGE_DURATION_MS = 5000;
 const MOBILE_MENU_BREAKPOINT = 860;
 const MINIMUM_MESSAGE_LENGTH = 10;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WHATSAPP_NUMBER = '5519989106545';
 const WORD_REVEAL_START = 0.85;
 const WORD_REVEAL_END = 0.5;
 
@@ -26,7 +25,7 @@ const heroSection = document.getElementById('inicio');
 const wordRevealElement = document.querySelector('[data-word-reveal]');
 const animatedButtons = document.querySelectorAll('.btn, .back-to-top');
 const contactForm = document.getElementById('contactForm');
-const contactSubmitButton = document.getElementById('contactSubmitButton');
+const contactSubjectInput = document.getElementById('contactSubject');
 const contactSuccessMessage = document.getElementById('contactSuccessMessage');
 const footerCurrentYear = document.getElementById('footerCurrentYear');
 const projectsCarousel = document.getElementById('projectsCarousel');
@@ -35,7 +34,6 @@ const projectSlides = document.querySelectorAll('.projects-carousel__slide');
 const projectsPreviousButton = document.getElementById('projectsPreviousButton');
 const projectsNextButton = document.getElementById('projectsNextButton');
 const projectsDotsContainer = document.getElementById('projectsDots');
-const submitButtonOriginalContent = contactSubmitButton ? contactSubmitButton.innerHTML : '';
 
 const contactFields = [
 	{
@@ -43,12 +41,6 @@ const contactFields = [
 		error: document.getElementById('contactNameError'),
 		isValid: (value) => value.length > 0,
 		message: 'Informe seu nome.'
-	},
-	{
-		input: document.getElementById('contactEmail'),
-		error: document.getElementById('contactEmailError'),
-		isValid: (value) => EMAIL_PATTERN.test(value),
-		message: 'Informe um e-mail válido.'
 	},
 	{
 		input: document.getElementById('contactMessage'),
@@ -385,18 +377,30 @@ function validateContactForm() {
 	return isFormValid;
 }
 
-function setSubmitButtonSending(isSending) {
-	contactSubmitButton.disabled = isSending;
-	contactSubmitButton.innerHTML = isSending ? 'Enviando...' : submitButtonOriginalContent;
+function buildWhatsAppMessage() {
+	const [nameField, messageField] = contactFields;
+	const subject = contactSubjectInput?.value.trim();
+	const lines = [`Olá, Guilherme! Meu nome é ${nameField.input.value.trim()}.`];
+
+	if (subject) {
+		lines.push(`Assunto: ${subject}`);
+	}
+
+	lines.push('', messageField.input.value.trim());
+
+	return lines.join('\n');
 }
 
 function hideSuccessMessage() {
 	contactSuccessMessage.classList.remove('show');
 }
 
-function finishFormSubmission() {
+function openWhatsApp() {
+	const whatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+
+	window.open(whatsAppUrl, '_blank', 'noopener');
 	contactForm.reset();
-	setSubmitButtonSending(false);
+	contactSuccessMessage.textContent = 'Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar.';
 	contactSuccessMessage.classList.add('show');
 	setTimeout(hideSuccessMessage, SUCCESS_MESSAGE_DURATION_MS);
 }
@@ -411,8 +415,7 @@ function handleContactSubmit(event) {
 		return;
 	}
 
-	setSubmitButtonSending(true);
-	setTimeout(finishFormSubmission, FORM_SENDING_DURATION_MS);
+	openWhatsApp();
 }
 
 function updateFooterYear() {
@@ -429,7 +432,7 @@ mobileMenuToggle?.addEventListener('click', toggleMobileMenu);
 mobileMenuLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
 animatedButtons.forEach((button) => button.addEventListener('pointerdown', createButtonRipple));
 
-if (contactForm && contactSubmitButton && contactSuccessMessage && contactFields.every((field) => field.input && field.error)) {
+if (contactForm && contactSuccessMessage && contactFields.every((field) => field.input && field.error)) {
 	contactForm.addEventListener('submit', handleContactSubmit);
 	contactFields.forEach((field) => {
 		field.input.addEventListener('input', () => clearFieldError(field));

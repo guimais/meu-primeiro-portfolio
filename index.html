@@ -80,6 +80,9 @@
 		<symbol id="icon-chevron-right" viewBox="0 0 16 16">
 			<path d="M6 3l5 5-5 5"/>
 		</symbol>
+		<symbol id="icon-whatsapp" viewBox="0 0 24 24">
+			<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+		</symbol>
 	</svg>
 
 	<header>
@@ -175,6 +178,40 @@
 
 			<div class="projects-carousel reveal-on-scroll" id="projectsCarousel" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque">
 				<ol class="projects-carousel__track" id="projectsTrack">
+					<li class="projects-carousel__slide" aria-roledescription="slide">
+						<article class="project-card" aria-labelledby="projectAlocaTitle">
+							<figure class="project-card__media">
+								<img
+									src="imagens/projeto-aloca.jpg"
+									alt="Página inicial do Aloca com o título Nenhuma escola perde o que já é dela e o extrato do saldo do PDDE de uma escola"
+									class="project-card__img"
+									width="1300"
+									height="1120"
+									loading="lazy"
+									decoding="async"
+								>
+							</figure>
+
+							<div class="project-card__content">
+								<p class="project-card__label"><time datetime="2026">2026</time> · Hack Brasil</p>
+								<h3 class="project-card__title" id="projectAlocaTitle">Aloca</h3>
+								<p class="project-card__description">Landing page do Aloca, plataforma criada em equipe no Hack Brasil 2026 que ajuda escolas públicas a usar o dinheiro do PDDE antes do prazo de estorno, com plano de compra, orçamentos e ata prontos.</p>
+								<ul class="project-card__tags" aria-label="Tecnologias utilizadas">
+									<li class="tag">HTML5</li>
+									<li class="tag">CSS3</li>
+									<li class="tag">JavaScript</li>
+									<li class="tag">Motion</li>
+									<li class="tag">Lenis</li>
+								</ul>
+								<a href="https://github.com/guimais/landing-page-hack-brasil" target="_blank" rel="noopener noreferrer" class="project-card__link">
+									<svg class="project-card__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+									Ver no GitHub<span class="visually-hidden">: projeto Aloca (abre em nova aba)</span>
+									<svg class="project-card__link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+								</a>
+							</div>
+						</article>
+					</li>
+
 					<li class="projects-carousel__slide" aria-roledescription="slide">
 						<article class="project-card" aria-labelledby="projectMapsLinkTitle">
 							<figure class="project-card__media">
@@ -404,14 +441,18 @@
 		</section>
 
 		<section class="contact section" id="contato" aria-labelledby="contactTitle">
-			<div class="container">
+			<div class="container container--wide">
 				<div class="contact__inner">
 					<div class="contact__intro reveal-on-scroll">
 						<p class="section-label">Contato</p>
-						<h2 class="section-title" id="contactTitle">Vamos trabalhar <em>juntos?</em></h2>
-						<p class="contact__description">Estou disponível para projetos freelance, oportunidades de emprego e colaborações. Manda uma mensagem!</p>
+						<h2 class="section-title section-title--large" id="contactTitle">Vamos trabalhar <em>juntos?</em></h2>
+						<p class="contact__description">Estou disponível para projetos freelance, oportunidades de emprego e colaborações. Me chama no WhatsApp!</p>
 
 						<address class="contact__info">
+							<p class="contact__info-item">
+								<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+								<a href="https://wa.me/5519989106545" target="_blank" rel="noopener noreferrer">+55 (19) 98910-6545<span class="visually-hidden"> (abre o WhatsApp)</span></a>
+							</p>
 							<p class="contact__info-item">
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
 								<a href="mailto:guicarvalhomais@gmail.com">guicarvalhomais@gmail.com</a>
@@ -436,36 +477,30 @@
 						</ul>
 					</div>
 
-					<form class="contact__form reveal-on-scroll" id="contactForm" method="post" novalidate aria-labelledby="contactTitle">
+					<form class="contact__form reveal-on-scroll" id="contactForm" action="https://wa.me/5519989106545" method="get" target="_blank" novalidate aria-labelledby="contactTitle">
 						<div class="form-group">
 							<label for="contactName">Nome</label>
-							<input type="text" id="contactName" name="name" placeholder="Seu nome completo" autocomplete="name" maxlength="100" required aria-describedby="contactNameError">
+							<input type="text" id="contactName" placeholder="Seu nome completo" autocomplete="name" maxlength="100" required aria-describedby="contactNameError">
 							<span class="form-error" id="contactNameError" role="alert"></span>
 						</div>
 
 						<div class="form-group">
-							<label for="contactEmail">E-mail</label>
-							<input type="email" id="contactEmail" name="email" placeholder="seu@email.com" autocomplete="email" inputmode="email" maxlength="150" required aria-describedby="contactEmailError">
-							<span class="form-error" id="contactEmailError" role="alert"></span>
-						</div>
-
-						<div class="form-group">
 							<label for="contactSubject">Assunto <span class="form-optional">(opcional)</span></label>
-							<input type="text" id="contactSubject" name="subject" placeholder="Ex.: Projeto freelance" maxlength="150">
+							<input type="text" id="contactSubject" placeholder="Ex.: Projeto freelance" maxlength="150">
 						</div>
 
 						<div class="form-group">
 							<label for="contactMessage">Mensagem</label>
-							<textarea id="contactMessage" name="message" rows="5" placeholder="Conte-me sobre seu projeto..." maxlength="2000" required aria-describedby="contactMessageError"></textarea>
+							<textarea id="contactMessage" name="text" rows="5" placeholder="Conte-me sobre seu projeto..." maxlength="2000" required aria-describedby="contactMessageError"></textarea>
 							<span class="form-error" id="contactMessageError" role="alert"></span>
 						</div>
 
-						<button type="submit" class="btn btn--primary btn--full" id="contactSubmitButton">
-							Enviar mensagem
-							<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+						<button type="submit" class="btn btn--primary btn--full">
+							Enviar pelo WhatsApp
+							<svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
 						</button>
 
-						<p class="form-success" id="contactSuccessMessage" role="status" aria-live="polite">Mensagem enviada! Retornarei em breve.</p>
+						<p class="form-success" id="contactSuccessMessage" role="status" aria-live="polite"></p>
 					</form>
 				</div>
 			</div>
@@ -473,7 +508,7 @@
 	</main>
 
 	<footer class="footer">
-		<div class="container">
+		<div class="container container--wide">
 			<div class="footer__inner">
 				<a href="#inicio" class="footer__logo">Guilherme C. Mais</a>
 
