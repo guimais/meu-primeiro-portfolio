@@ -11,6 +11,9 @@ const MINIMUM_MESSAGE_LENGTH = 10;
 const WHATSAPP_NUMBER = '5519989106545';
 const WORD_REVEAL_START = 0.85;
 const WORD_REVEAL_END = 0.5;
+const PIXEL_REVEAL_COLUMNS = 12;
+const PIXEL_REVEAL_ROWS = 9;
+const PIXEL_REVEAL_DURATION_MS = 700;
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,6 +26,7 @@ const revealElements = document.querySelectorAll('.reveal-on-scroll, .reveal-sta
 const staggerGroups = document.querySelectorAll('.reveal-stagger');
 const heroSection = document.getElementById('inicio');
 const wordRevealElement = document.querySelector('[data-word-reveal]');
+const devcomiaScreen = document.getElementById('devcomiaScreen');
 const animatedButtons = document.querySelectorAll('.btn, .back-to-top');
 const contactForm = document.getElementById('contactForm');
 const contactSubjectInput = document.getElementById('contactSubject');
@@ -145,6 +149,27 @@ function startWordReveal() {
 
 	splitIntoWords(wordRevealElement);
 	revealWords = Array.from(wordRevealElement.querySelectorAll('.reveal-word'));
+}
+
+function createPixelReveal() {
+	if (!devcomiaScreen || prefersReducedMotion) {
+		return;
+	}
+
+	const pixelLayer = document.createElement('div');
+
+	pixelLayer.className = 'devcomia__pixels';
+	pixelLayer.setAttribute('aria-hidden', 'true');
+
+	for (let index = 0; index < PIXEL_REVEAL_COLUMNS * PIXEL_REVEAL_ROWS; index++) {
+		const pixel = document.createElement('span');
+
+		pixel.className = 'devcomia__pixel';
+		pixel.style.setProperty('--pixel-delay', `${Math.round(Math.random() * PIXEL_REVEAL_DURATION_MS)}ms`);
+		pixelLayer.append(pixel);
+	}
+
+	devcomiaScreen.append(pixelLayer);
 }
 
 function prepareStaggerGroups() {
@@ -444,6 +469,7 @@ if (projectsCarousel && projectsTrack && projectsDotsContainer && projectSlides.
 }
 
 startWordReveal();
+createPixelReveal();
 prepareStaggerGroups();
 updateScrollEffects();
 updateFooterYear();
