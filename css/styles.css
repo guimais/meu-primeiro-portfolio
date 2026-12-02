@@ -1196,8 +1196,7 @@ button {
 
 .project__card {
 	position: relative;
-	aspect-ratio: 16 / 10;
-	overflow: hidden;
+	aspect-ratio: 48 / 25;
 	background: linear-gradient(135deg, var(--color-wine), var(--color-project-panel));
 	border: 1px solid var(--color-border-strong);
 	border-radius: var(--radius-xl);
@@ -1210,6 +1209,7 @@ button {
 	position: absolute;
 	inset: 0;
 	background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 0%), var(--color-glare), transparent 55%);
+	border-radius: inherit;
 	opacity: 0;
 	transition: opacity var(--transition-slow);
 	pointer-events: none;
@@ -1219,14 +1219,16 @@ button {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	border-radius: inherit;
 	color: transparent;
 	pointer-events: none;
 }
 
 .project__sticker {
 	position: absolute;
-	top: var(--space-5);
-	left: var(--space-5);
+	top: calc(var(--space-4) * -1);
+	left: calc(var(--space-4) * -1);
+	z-index: 1;
 	padding: var(--space-1) var(--space-3);
 	font-family: var(--font-display);
 	font-size: var(--text-lg);
@@ -1926,8 +1928,8 @@ button {
 	}
 
 	.project__sticker {
-		top: var(--space-3);
-		left: var(--space-3);
+		top: calc(var(--space-3) * -1);
+		left: calc(var(--space-2) * -1);
 		font-size: var(--text-base);
 	}
 
