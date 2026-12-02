@@ -29,7 +29,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=Sora:wght@400;500;600;700&display=swap">
 	<link rel="stylesheet" href="css/styles.css">
 	<script src="js/scripts.js" defer></script>
 
@@ -57,7 +57,8 @@
 			"sameAs": [
 				"https://www.instagram.com/gui_.mais/",
 				"https://www.linkedin.com/in/guilheme-carvalho-mais",
-				"https://github.com/guimais"
+				"https://github.com/guimais",
+				"https://www.devcomia.com.br"
 			]
 		}
 	</script>
@@ -169,125 +170,207 @@
 		</section>
 
 		<section class="projects section" id="projetos" aria-labelledby="projectsTitle">
-			<div class="container">
-				<header class="section-header reveal-on-scroll">
+			<div class="container container--wide">
+				<header class="projects__header reveal-on-scroll">
 					<p class="section-label">Trabalhos</p>
-					<h2 class="section-title" id="projectsTitle">Projetos em <em>destaque</em></h2>
+					<h2 class="section-title section-title--large" id="projectsTitle">Projetos em <em>destaque</em></h2>
 				</header>
+
+				<div class="projects-deck reveal-on-scroll" id="projectsDeck" role="region" aria-roledescription="baralho de projetos" aria-label="Projetos em destaque">
+					<ol class="projects-deck__list">
+						<li class="projects-deck__item">
+							<article class="project" aria-labelledby="projectAlocaTitle">
+								<figure class="project__card">
+									<img
+										src="imagens/projeto-aloca.jpg"
+										alt="Página inicial do Aloca com o título O saldo da escola tem prazo, sobre o prazo do PDDE"
+										class="project__img"
+										width="1600"
+										height="1000"
+										loading="lazy"
+										decoding="async"
+									>
+									<span class="project__sticker" aria-hidden="true">Hack Brasil</span>
+								</figure>
+
+								<div class="project__content">
+									<p class="project__label"><time datetime="2026">2026</time> · Hack Brasil · Em equipe</p>
+									<h3 class="project__title" id="projectAlocaTitle">Aloca</h3>
+									<p class="project__description">Plataforma criada em equipe no Hack Brasil 2026 que ajuda escolas públicas a transformar o saldo do PDDE em compra antes do prazo de estorno, com plano de compra dentro das regras, três orçamentos por item e ata pronta para assinar.</p>
+									<ul class="project__tags" aria-label="Tecnologias utilizadas">
+										<li class="tag">Next.js</li>
+										<li class="tag">TypeScript</li>
+										<li class="tag">Tailwind CSS</li>
+										<li class="tag">Convex</li>
+										<li class="tag">Motion</li>
+									</ul>
+									<div class="project__actions">
+										<a href="https://aloca-steel.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+											Ver ao vivo<span class="visually-hidden">: projeto Aloca (abre em nova aba)</span>
+											<svg class="btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+										</a>
+										<a href="https://github.com/JoaoBreganon/Hack-Brasil" target="_blank" rel="noopener noreferrer" class="project__link">
+											<svg class="project__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+											Ver no GitHub<span class="visually-hidden">: projeto Aloca (abre em nova aba)</span>
+										</a>
+									</div>
+								</div>
+							</article>
+						</li>
+
+						<li class="projects-deck__item">
+							<article class="project" aria-labelledby="projectMapsLinkTitle">
+								<figure class="project__card">
+									<img
+										src="imagens/projeto-mapslink.png"
+										alt="Tela do MapsLink com o mapa interativo de empresas, vagas e eventos"
+										class="project__img"
+										width="1600"
+										height="1000"
+										loading="lazy"
+										decoding="async"
+									>
+									<span class="project__sticker" aria-hidden="true">PUC-Campinas</span>
+								</figure>
+
+								<div class="project__content">
+									<p class="project__label"><time datetime="2025">2025</time> · PUC-Campinas</p>
+									<h3 class="project__title" id="projectMapsLinkTitle">MapsLink</h3>
+									<p class="project__description">Plataforma web de empregabilidade e networking B2B com mapa interativo geolocalizado. Permite descobrir empresas, vagas e eventos no mapa, com filtros por setor, cidade e palavra-chave.</p>
+									<ul class="project__tags" aria-label="Tecnologias utilizadas">
+										<li class="tag">HTML5</li>
+										<li class="tag">CSS3</li>
+										<li class="tag">JavaScript</li>
+										<li class="tag">Leaflet.js</li>
+										<li class="tag">PWA</li>
+										<li class="tag">Figma</li>
+									</ul>
+									<div class="project__actions">
+										<a href="https://github.com/guimais/mapslink" target="_blank" rel="noopener noreferrer" class="project__link">
+											<svg class="project__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+											Ver no GitHub<span class="visually-hidden">: projeto MapsLink (abre em nova aba)</span>
+										</a>
+									</div>
+								</div>
+							</article>
+						</li>
+
+						<li class="projects-deck__item">
+							<article class="project" aria-labelledby="projectSalesPanelTitle">
+								<figure class="project__card">
+									<img
+										src="imagens/projeto-painel-comercial.png"
+										alt="Tela do Painel Comercial com pipeline de leads e indicadores de conversão"
+										class="project__img"
+										width="1600"
+										height="1000"
+										loading="lazy"
+										decoding="async"
+									>
+									<span class="project__sticker" aria-hidden="true">Dashboard</span>
+								</figure>
+
+								<div class="project__content">
+									<p class="project__label"><time datetime="2025">2025</time></p>
+									<h3 class="project__title" id="projectSalesPanelTitle">Painel Comercial</h3>
+									<p class="project__description">Painel visual para controle de leads com pipeline, SLAs e indicadores de conversão. Feito para equipes comerciais, com filtros por status, responsável, mês e ano.</p>
+									<ul class="project__tags" aria-label="Tecnologias utilizadas">
+										<li class="tag">HTML5</li>
+										<li class="tag">CSS3</li>
+										<li class="tag">JavaScript</li>
+									</ul>
+									<div class="project__actions">
+										<a href="https://github.com/guimais/painel-comercial" target="_blank" rel="noopener noreferrer" class="project__link">
+											<svg class="project__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
+											Ver no GitHub<span class="visually-hidden">: projeto Painel Comercial (abre em nova aba)</span>
+										</a>
+									</div>
+								</div>
+							</article>
+						</li>
+					</ol>
+
+					<div class="projects-deck__controls">
+						<p class="projects-deck__counter" id="projectsCounter" aria-hidden="true">01 / 03</p>
+						<div class="projects-deck__buttons">
+							<button type="button" class="projects-deck__button projects-deck__button--previous" id="projectsPreviousButton" aria-label="Projeto anterior">
+								<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+							</button>
+							<button type="button" class="projects-deck__button" id="projectsNextButton" aria-label="Próximo projeto">
+								<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+							</button>
+						</div>
+						<p class="projects-deck__hint" aria-hidden="true">Arraste o card</p>
+					</div>
+
+					<p class="visually-hidden" id="projectsStatus" aria-live="polite"></p>
+				</div>
 			</div>
+		</section>
 
-			<div class="projects-carousel reveal-on-scroll" id="projectsCarousel" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque">
-				<ol class="projects-carousel__track" id="projectsTrack">
-					<li class="projects-carousel__slide" aria-roledescription="slide">
-						<article class="project-card" aria-labelledby="projectAlocaTitle">
-							<figure class="project-card__media">
-								<img
-									src="imagens/projeto-aloca.jpg"
-									alt="Página inicial do Aloca com o título Nenhuma escola perde o que já é dela e o extrato do saldo do PDDE de uma escola"
-									class="project-card__img"
-									width="1300"
-									height="1120"
-									loading="lazy"
-									decoding="async"
-								>
-							</figure>
+		<section class="devcomia section" id="devcomia" aria-labelledby="devcomiaTitle">
+			<div class="container container--wide devcomia__layout">
+				<div class="devcomia__console reveal-on-scroll">
+					<div class="devcomia__body">
+						<div class="devcomia__screen" id="devcomiaScreen">
+							<img
+								src="imagens/devcomia-avatar.webp"
+								alt="Guilherme Mais em pixel art, personagem do DEVCOMIA"
+								class="devcomia__avatar"
+								width="512"
+								height="512"
+								loading="lazy"
+								decoding="async"
+							>
+							<p class="devcomia__press" aria-hidden="true">Aperte play</p>
+						</div>
 
-							<div class="project-card__content">
-								<p class="project-card__label"><time datetime="2026">2026</time> · Hack Brasil</p>
-								<h3 class="project-card__title" id="projectAlocaTitle">Aloca</h3>
-								<p class="project-card__description">Landing page do Aloca, plataforma criada em equipe no Hack Brasil 2026 que ajuda escolas públicas a usar o dinheiro do PDDE antes do prazo de estorno, com plano de compra, orçamentos e ata prontos.</p>
-								<ul class="project-card__tags" aria-label="Tecnologias utilizadas">
-									<li class="tag">HTML5</li>
-									<li class="tag">CSS3</li>
-									<li class="tag">JavaScript</li>
-									<li class="tag">Motion</li>
-									<li class="tag">Lenis</li>
-								</ul>
-								<a href="https://github.com/guimais/landing-page-hack-brasil" target="_blank" rel="noopener noreferrer" class="project-card__link">
-									<svg class="project-card__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
-									Ver no GitHub<span class="visually-hidden">: projeto Aloca (abre em nova aba)</span>
-									<svg class="project-card__link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-								</a>
-							</div>
-						</article>
-					</li>
+						<div class="devcomia__controls" aria-hidden="true">
+							<span class="devcomia__led"></span>
+							<span class="devcomia__brand">DEVCOMIA</span>
+							<span class="devcomia__buttons">
+								<span></span>
+								<span></span>
+							</span>
+						</div>
+					</div>
+				</div>
 
-					<li class="projects-carousel__slide" aria-roledescription="slide">
-						<article class="project-card" aria-labelledby="projectMapsLinkTitle">
-							<figure class="project-card__media">
-								<img
-									src="imagens/projeto-mapslink.png"
-									alt="Tela do MapsLink com o mapa interativo de empresas, vagas e eventos"
-									class="project-card__img"
-									width="1600"
-									height="1000"
-									loading="lazy"
-									decoding="async"
-								>
-							</figure>
+				<div class="devcomia__info reveal-stagger">
+					<p class="section-label">Projeto pessoal · Criador de conteúdo</p>
+					<h2 class="devcomia__title" id="devcomiaTitle">DEVCOMIA</h2>
+					<p class="devcomia__description">Vídeos curtos de programação feitos 100% com IA, do roteiro à voz. Um vídeo novo por dia com ferramentas de IA, prompts que funcionam e programação sem enrolação.</p>
 
-							<div class="project-card__content">
-								<p class="project-card__label"><time datetime="2025">2025</time> · PUC-Campinas</p>
-								<h3 class="project-card__title" id="projectMapsLinkTitle">MapsLink</h3>
-								<p class="project-card__description">Plataforma web de empregabilidade e networking B2B com mapa interativo geolocalizado. Permite descobrir empresas, vagas e eventos no mapa, com filtros por setor, cidade e palavra-chave.</p>
-								<ul class="project-card__tags" aria-label="Tecnologias utilizadas">
-									<li class="tag">HTML5</li>
-									<li class="tag">CSS3</li>
-									<li class="tag">JavaScript</li>
-									<li class="tag">Leaflet.js</li>
-									<li class="tag">PWA</li>
-									<li class="tag">Figma</li>
-								</ul>
-								<a href="https://github.com/guimais/mapslink" target="_blank" rel="noopener noreferrer" class="project-card__link">
-									<svg class="project-card__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
-									Ver no GitHub<span class="visually-hidden">: projeto MapsLink (abre em nova aba)</span>
-									<svg class="project-card__link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-								</a>
-							</div>
-						</article>
-					</li>
+					<dl class="devcomia__stats">
+						<div class="devcomia__stat">
+							<dt>Classe</dt>
+							<dd>DJ + Dev</dd>
+						</div>
+						<div class="devcomia__stat">
+							<dt>Ritmo</dt>
+							<dd>1 vídeo por dia</dd>
+						</div>
+						<div class="devcomia__stat">
+							<dt>Feito com</dt>
+							<dd>IA, até a voz</dd>
+						</div>
+					</dl>
 
-					<li class="projects-carousel__slide" aria-roledescription="slide">
-						<article class="project-card" aria-labelledby="projectSalesPanelTitle">
-							<figure class="project-card__media">
-								<img
-									src="imagens/projeto-painel-comercial.png"
-									alt="Tela do Painel Comercial com pipeline de leads e indicadores de conversão"
-									class="project-card__img"
-									width="1600"
-									height="1000"
-									loading="lazy"
-									decoding="async"
-								>
-							</figure>
+					<ul class="devcomia__cartridges" aria-label="Séries do canal">
+						<li class="devcomia__cartridge">Código em 30s</li>
+						<li class="devcomia__cartridge">Prompt que funciona</li>
+					</ul>
 
-							<div class="project-card__content">
-								<p class="project-card__label"><time datetime="2025">2025</time></p>
-								<h3 class="project-card__title" id="projectSalesPanelTitle">Painel Comercial</h3>
-								<p class="project-card__description">Painel visual para controle de leads com pipeline, SLAs e indicadores de conversão. Feito para equipes comerciais, com filtros por status, responsável, mês e ano.</p>
-								<ul class="project-card__tags" aria-label="Tecnologias utilizadas">
-									<li class="tag">HTML5</li>
-									<li class="tag">CSS3</li>
-									<li class="tag">JavaScript</li>
-								</ul>
-								<a href="https://github.com/guimais/painel-comercial" target="_blank" rel="noopener noreferrer" class="project-card__link">
-									<svg class="project-card__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icon-github"/></svg>
-									Ver no GitHub<span class="visually-hidden">: projeto Painel Comercial (abre em nova aba)</span>
-									<svg class="project-card__link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-								</a>
-							</div>
-						</article>
-					</li>
-				</ol>
-
-				<button type="button" class="projects-carousel__arrow projects-carousel__arrow--previous" id="projectsPreviousButton" aria-label="Projeto anterior" aria-controls="projectsTrack">
-					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
-				</button>
-				<button type="button" class="projects-carousel__arrow projects-carousel__arrow--next" id="projectsNextButton" aria-label="Próximo projeto" aria-controls="projectsTrack">
-					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
-				</button>
-
-				<div class="projects-carousel__dots" id="projectsDots" role="group" aria-label="Escolher projeto"></div>
+					<div class="devcomia__actions">
+						<a href="https://www.devcomia.com.br" target="_blank" rel="noopener noreferrer" class="pixel-button pixel-button--primary">
+							Visitar o site<span class="visually-hidden"> do DEVCOMIA (abre em nova aba)</span>
+							<svg class="pixel-button__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+						</a>
+						<a href="https://www.instagram.com/devcomia/" target="_blank" rel="noopener noreferrer" class="pixel-button">
+							@devcomia<span class="visually-hidden"> no Instagram (abre em nova aba)</span>
+						</a>
+					</div>
+				</div>
 			</div>
 		</section>
 

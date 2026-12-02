@@ -11,6 +11,16 @@ const MINIMUM_MESSAGE_LENGTH = 10;
 const WHATSAPP_NUMBER = '5519989106545';
 const WORD_REVEAL_START = 0.85;
 const WORD_REVEAL_END = 0.5;
+const PIXEL_REVEAL_COLUMNS = 12;
+const PIXEL_REVEAL_ROWS = 9;
+const PIXEL_REVEAL_DURATION_MS = 700;
+const DECK_THROW_THRESHOLD = 90;
+const DECK_THROW_DURATION_MS = 380;
+const DECK_THROW_LIFT = 60;
+const DECK_THROW_ROTATION = 24;
+const DECK_DRAG_ROTATION = 0.05;
+const DECK_DRAG_VERTICAL_FACTOR = 0.35;
+const DECK_TILT_ANGLE = 12;
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,20 +30,23 @@ const mobileMenu = document.getElementById('mobileMenu');
 const mobileMenuLinks = document.querySelectorAll('.mobile-menu__link');
 const backToTopButton = document.getElementById('backToTopButton');
 const revealElements = document.querySelectorAll('.reveal-on-scroll, .reveal-stagger');
-const staggerGroups = document.querySelectorAll('.reveal-stagger');
+const staggerGroups = document.querySelectorAll('.reveal-stagger, .project__content');
 const heroSection = document.getElementById('inicio');
 const wordRevealElement = document.querySelector('[data-word-reveal]');
+const devcomiaScreen = document.getElementById('devcomiaScreen');
 const animatedButtons = document.querySelectorAll('.btn, .back-to-top');
 const contactForm = document.getElementById('contactForm');
 const contactSubjectInput = document.getElementById('contactSubject');
 const contactSuccessMessage = document.getElementById('contactSuccessMessage');
 const footerCurrentYear = document.getElementById('footerCurrentYear');
-const projectsCarousel = document.getElementById('projectsCarousel');
-const projectsTrack = document.getElementById('projectsTrack');
-const projectSlides = document.querySelectorAll('.projects-carousel__slide');
+const projectsDeck = document.getElementById('projectsDeck');
+const projectItems = Array.from(document.querySelectorAll('.projects-deck__item'));
+const projectCards = projectItems.map((item) => item.querySelector('.project__card'));
+const projectsCounter = document.getElementById('projectsCounter');
+const projectsStatus = document.getElementById('projectsStatus');
 const projectsPreviousButton = document.getElementById('projectsPreviousButton');
 const projectsNextButton = document.getElementById('projectsNextButton');
-const projectsDotsContainer = document.getElementById('projectsDots');
+const projectOrder = [...projectItems.keys()];
 
 const contactFields = [
 	{
@@ -52,9 +65,8 @@ const contactFields = [
 
 let revealWords = [];
 let isScrollUpdateScheduled = false;
-let projectsDots = [];
-let currentProjectIndex = 0;
-let isProjectsUpdateScheduled = false;
+let isDeckAnimating = false;
+let cardDrag = null;
 
 function updateScrollState() {
 	const scrollPosition = window.scrollY;
@@ -145,6 +157,27 @@ function startWordReveal() {
 
 	splitIntoWords(wordRevealElement);
 	revealWords = Array.from(wordRevealElement.querySelectorAll('.reveal-word'));
+}
+
+function createPixelReveal() {
+	if (!devcomiaScreen || prefersReducedMotion) {
+		return;
+	}
+
+	const pixelLayer = document.createElement('div');
+
+	pixelLayer.className = 'devcomia__pixels';
+	pixelLayer.setAttribute('aria-hidden', 'true');
+
+	for (let index = 0; index < PIXEL_REVEAL_COLUMNS * PIXEL_REVEAL_ROWS; index++) {
+		const pixel = document.createElement('span');
+
+		pixel.className = 'devcomia__pixel';
+		pixel.style.setProperty('--pixel-delay', `${Math.round(Math.random() * PIXEL_REVEAL_DURATION_MS)}ms`);
+		pixelLayer.append(pixel);
+	}
+
+	devcomiaScreen.append(pixelLayer);
 }
 
 function prepareStaggerGroups() {
@@ -255,59 +288,110 @@ function createButtonRipple(event) {
 	).onfinish = () => ripple.remove();
 }
 
-function getClosestProjectIndex() {
-	let closestIndex = 0;
-	let closestDistance = Infinity;
-
-	projectSlides.forEach((slide, index) => {
-		const distance = Math.abs(slide.offsetLeft - projectsTrack.scrollLeft);
-
-		if (distance < closestDistance) {
-			closestDistance = distance;
-			closestIndex = index;
-		}
-	});
-
-	return closestIndex;
+function formatProjectNumber(number) {
+	return String(number).padStart(2, '0');
 }
 
-function updateProjectsCarousel() {
-	currentProjectIndex = getClosestProjectIndex();
-	isProjectsUpdateScheduled = false;
-
-	projectSlides.forEach((slide, index) => {
-		slide.inert = index !== currentProjectIndex;
-	});
-
-	projectsDots.forEach((dot, index) => {
-		dot.setAttribute('aria-current', String(index === currentProjectIndex));
-	});
+function getTopProjectCard() {
+	return projectCards[projectOrder[0]];
 }
 
-function scheduleProjectsUpdate() {
-	if (isProjectsUpdateScheduled) {
+function renderProjectsDeck() {
+	const topProjectIndex = projectOrder[0];
+	const topProjectTitle = projectItems[topProjectIndex].querySelector('.project__title').textContent;
+
+	projectOrder.forEach((projectIndex, position) => {
+		const item = projectItems[projectIndex];
+
+		item.style.setProperty('--deck-position', position);
+		item.classList.toggle('is-active', position === 0);
+		item.inert = position !== 0;
+	});
+
+	projectsCounter.textContent = `${formatProjectNumber(topProjectIndex + 1)} / ${formatProjectNumber(projectItems.length)}`;
+	projectsStatus.textContent = `Projeto ${topProjectIndex + 1} de ${projectItems.length}: ${topProjectTitle}`;
+}
+
+function setCardOffset(card, offsetX, offsetY, rotation) {
+	card.style.setProperty('--drag-x', `${offsetX}px`);
+	card.style.setProperty('--drag-y', `${offsetY}px`);
+	card.style.setProperty('--drag-rotate', `${rotation}deg`);
+}
+
+function clearCardOffset(card) {
+	card.style.removeProperty('--drag-x');
+	card.style.removeProperty('--drag-y');
+	card.style.removeProperty('--drag-rotate');
+}
+
+function resetCardTilt(card) {
+	card.classList.remove('is-tilting');
+	card.style.removeProperty('--tilt-x');
+	card.style.removeProperty('--tilt-y');
+}
+
+function markProjectsDeckAsTouched() {
+	projectsDeck.classList.add('projects-deck--touched');
+}
+
+function sendTopCardToBack() {
+	projectOrder.push(projectOrder.shift());
+	renderProjectsDeck();
+}
+
+function throwTopCard(direction) {
+	if (isDeckAnimating) {
 		return;
 	}
 
-	isProjectsUpdateScheduled = true;
-	requestAnimationFrame(updateProjectsCarousel);
+	const card = getTopProjectCard();
+
+	markProjectsDeckAsTouched();
+	resetCardTilt(card);
+
+	if (prefersReducedMotion) {
+		sendTopCardToBack();
+		return;
+	}
+
+	isDeckAnimating = true;
+	setCardOffset(card, direction * projectsDeck.offsetWidth, -DECK_THROW_LIFT, direction * DECK_THROW_ROTATION);
+
+	setTimeout(() => {
+		clearCardOffset(card);
+		sendTopCardToBack();
+		isDeckAnimating = false;
+	}, DECK_THROW_DURATION_MS);
 }
 
-function goToProject(index) {
-	const targetIndex = (index + projectSlides.length) % projectSlides.length;
+function bringBackLastCard() {
+	if (isDeckAnimating) {
+		return;
+	}
 
-	projectsTrack.scrollTo({
-		left: projectSlides[targetIndex].offsetLeft,
-		behavior: prefersReducedMotion ? 'auto' : 'smooth'
-	});
-}
+	markProjectsDeckAsTouched();
+	resetCardTilt(getTopProjectCard());
+	projectOrder.unshift(projectOrder.pop());
 
-function showPreviousProject() {
-	goToProject(currentProjectIndex - 1);
+	const card = getTopProjectCard();
+
+	if (!prefersReducedMotion) {
+		card.classList.add('is-entering');
+		setCardOffset(card, -projectsDeck.offsetWidth, -DECK_THROW_LIFT, -DECK_THROW_ROTATION);
+		card.getBoundingClientRect();
+		card.classList.remove('is-entering');
+		clearCardOffset(card);
+	}
+
+	renderProjectsDeck();
 }
 
 function showNextProject() {
-	goToProject(currentProjectIndex + 1);
+	throwTopCard(-1);
+}
+
+function showPreviousProject() {
+	bringBackLastCard();
 }
 
 function handleProjectsKeydown(event) {
@@ -322,30 +406,81 @@ function handleProjectsKeydown(event) {
 	}
 }
 
-function createProjectDot(index) {
-	const dot = document.createElement('button');
+function tiltCard(event) {
+	const card = event.currentTarget;
+	const bounds = card.getBoundingClientRect();
+	const pointerX = (event.clientX - bounds.left) / bounds.width;
+	const pointerY = (event.clientY - bounds.top) / bounds.height;
 
-	dot.type = 'button';
-	dot.className = 'projects-carousel__dot';
-	dot.setAttribute('aria-label', `Ir para o projeto ${index + 1}`);
-	dot.addEventListener('click', () => goToProject(index));
-	projectsDotsContainer.appendChild(dot);
-
-	return dot;
+	card.classList.add('is-tilting');
+	card.style.setProperty('--tilt-x', `${(0.5 - pointerY) * DECK_TILT_ANGLE}deg`);
+	card.style.setProperty('--tilt-y', `${(pointerX - 0.5) * DECK_TILT_ANGLE}deg`);
+	card.style.setProperty('--glare-x', `${pointerX * 100}%`);
+	card.style.setProperty('--glare-y', `${pointerY * 100}%`);
 }
 
-function startProjectsCarousel() {
-	projectSlides.forEach((slide, index) => {
-		slide.setAttribute('aria-label', `${index + 1} de ${projectSlides.length}`);
-		projectsDots.push(createProjectDot(index));
-	});
+function startCardDrag(event) {
+	const card = event.currentTarget;
 
-	projectsCarousel.classList.add('projects-carousel--ready');
-	projectsTrack.addEventListener('scroll', scheduleProjectsUpdate, { passive: true });
-	projectsCarousel.addEventListener('keydown', handleProjectsKeydown);
+	if (event.button !== 0 || isDeckAnimating) {
+		return;
+	}
+
+	cardDrag = { card, startX: event.clientX, startY: event.clientY };
+	card.setPointerCapture(event.pointerId);
+	resetCardTilt(card);
+	card.classList.add('is-dragging');
+}
+
+function moveCard(event) {
+	if (cardDrag) {
+		const offsetX = event.clientX - cardDrag.startX;
+		const offsetY = (event.clientY - cardDrag.startY) * DECK_DRAG_VERTICAL_FACTOR;
+
+		setCardOffset(cardDrag.card, offsetX, offsetY, offsetX * DECK_DRAG_ROTATION);
+		return;
+	}
+
+	if (event.pointerType === 'mouse' && !prefersReducedMotion && !isDeckAnimating) {
+		tiltCard(event);
+	}
+}
+
+function endCardDrag(event) {
+	if (!cardDrag) {
+		return;
+	}
+
+	const { card, startX } = cardDrag;
+	const offsetX = event.clientX - startX;
+
+	cardDrag = null;
+	card.classList.remove('is-dragging');
+
+	if (event.type === 'pointerup' && Math.abs(offsetX) > DECK_THROW_THRESHOLD) {
+		throwTopCard(Math.sign(offsetX));
+		return;
+	}
+
+	clearCardOffset(card);
+}
+
+function startProjectsDeck() {
+	projectsDeck.style.setProperty('--deck-count', projectItems.length);
+	projectsDeck.classList.add('projects-deck--ready');
+	projectsDeck.addEventListener('keydown', handleProjectsKeydown);
 	projectsPreviousButton?.addEventListener('click', showPreviousProject);
 	projectsNextButton?.addEventListener('click', showNextProject);
-	updateProjectsCarousel();
+
+	projectCards.forEach((card) => {
+		card.addEventListener('pointerdown', startCardDrag);
+		card.addEventListener('pointermove', moveCard);
+		card.addEventListener('pointerup', endCardDrag);
+		card.addEventListener('pointercancel', endCardDrag);
+		card.addEventListener('pointerleave', () => resetCardTilt(card));
+	});
+
+	renderProjectsDeck();
 }
 
 function showFieldError(field) {
@@ -439,11 +574,12 @@ if (contactForm && contactSuccessMessage && contactFields.every((field) => field
 	});
 }
 
-if (projectsCarousel && projectsTrack && projectsDotsContainer && projectSlides.length > 0) {
-	startProjectsCarousel();
+if (projectsDeck && projectsCounter && projectsStatus && projectItems.length > 0) {
+	startProjectsDeck();
 }
 
 startWordReveal();
+createPixelReveal();
 prepareStaggerGroups();
 updateScrollEffects();
 updateFooterYear();
